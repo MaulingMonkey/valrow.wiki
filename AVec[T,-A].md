@@ -9,7 +9,7 @@ struct S { pub a: AVec<u32, A>, pub b: AVec<u32, A> }
 struct Exclusive<'s> { pub a: &'s mut           [u32],     ... } // ❌ drops `Allocator` breaking ABI
 struct Exclusive<'s> { pub a: &'s mut       AVec<u32, A>,  ... } // ❌ changes indirection, breaking ABI
 struct Exclusive<'s> { pub a: Valrow<'s,    AVec<u32, A>>, ... } // ❌ freezes `u32`s, preventing modification
-struct Exclusive<'s> { pub a: ValrowMut<'s, AVec<u32, A>>, ... } // ❌ use-after-free of original value on resize, if it compiled
+struct Exclusive<'s> { pub a: ValrowMut<'s, AVec<u32, A>>, ... } // ❌ original value might UAF if vec resized
 ```
 
 You more-or-less *must* have a custom partially-frozen type, which doesn't even deref into a shared-borrow:
