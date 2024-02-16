@@ -6,6 +6,10 @@
 * Maybe in scope for <code>#[derive([valrow]::[Borrowable])]</code>
 * <code>[valrow]::[ValrowMut]\<S\></code> would gains nothing but making `a` and `b` individually modifiable, which would be a footgun as the values are destined to be discarded.
 
+
+
+# Indirect Interior Mutability
+
 ### <code>struct S { pub a: [Arc]\<[u32]\>, pub b: [ABox]\<[u32]\> }</code>
 
 Ideal "by-value borrow"s:
@@ -19,7 +23,7 @@ Adding a <code>[Vec]\<[u32]\></code> would break ABI but encourage:
 
 
 
-# Interior Mutability
+# Direct Interior Mutability
 
 The ideal "by-value borrow" is something that [`Deref`]s into something *other than* `S`, and can't [`Deref`] back into `S`.  <code>[Into]\<S\></code> *might* be an option.  <code>[valrow]::[ValrowMut]</code> / [`DerefMut`] would encourage modifying a discardable field value, which is lame / to be avoided.
 
