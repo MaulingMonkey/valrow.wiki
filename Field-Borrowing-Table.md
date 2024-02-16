@@ -2,6 +2,7 @@
 |:--------------:|:-:|:-----------:|:------------------:|:---:|:--:|:---------------|
 | `*`            |✔️|             | `Opaque`           | ❌ | ❌ | layout (≈ dropped field)
 | `u32`          |✔️|             | `u32`              | ✔️ | ✔️ | transmute
+| `()`           |✔️| `ValrowMut<()>` | `Valrow<()>`   | ✔️ | ✔️ | transmute
 | `Box<u32>`     |✔️| `&mut u32`  | `&u32`             | ✔️ | ⚠️ | unique
 | `ABox<u32>`    |✔️| `&mut u32`  | `&u32`             | ✔️ | ✔️ | transmute
 | `Arc<u32>`     |✔️|             | `Valrow<Arc<u32>>` | ✔️ | ✔️ | transmute
