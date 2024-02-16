@@ -16,10 +16,10 @@
 | `RefCell<u32>` |❌|      ❌     | `u32`              | ✔️ | ❌ | mutable
 | `AtomicU32`    |✔️|             | `&AtomicU32`       | ✔️ | ❌ | indirect
 | `AtomicU32`    |✔️|      ❌     | `u32`              | ✔️ | ❌ | mutable
-| `Mutex`        |✔️|             | `&Mutex<u32>`      | ❌ | ❌ | indirect
-| `Mutex`        |❌|      ❌     | `u32`              | ✔️ | ❌ | mutable
-| `RwLock`       |✔️|             | `&RwLock<u32>`     | ❌ | ❌ | indirect
-| `RwLock`       |❌|      ❌     | `u32`              | ✔️ | ❌ | mutable
+| `Mutex<u32>`   |✔️|             | `&Mutex<u32>`      | ❌ | ❌ | indirect
+| `Mutex<u32>`   |❌|      ❌     | `u32`              | ✔️ | ❌ | mutable
+| `RwLock<u32>`  |✔️|             | `&RwLock<u32>`     | ❌ | ❌ | indirect
+| `RwLock<u32>`  |❌|      ❌     | `u32`              | ✔️ | ❌ | mutable
 
 <table><th>Legend<th>Description
 <tr><th>field<td><code>struct</code> field to borrow
