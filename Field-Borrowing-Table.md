@@ -28,7 +28,12 @@
 <tr><th>exclusive<td>Wider API of an exclusive borrow, if any.<br>❌ could store stale data<br><code> </code> ≈ same as shared
 <tr><th>shared<td>Narrower API of a shared borrow / <code>Valrow</code>.
 <tr><th><code>S</code><td><code>impl Into&lt;S&gt; for Shared</code> (via <code>S::clone(shared)</code>)<br>✔️ infallible<br>⚠️ preconditions<br>❌ fallible
-<tr><th><code>&S</code><td><code>impl Deref for Shared { type Target = S; ... }</code><br>✔️ implementable<br>❌ unsound
+<tr><th><code>&S</code><td>
+  <code>impl Deref for Shared&lt;'_&gt; { type Target = S; fn deref(&amp;self) -> &amp;S { ... } }</code>
+  <br><code>impl AsRef&lt;S&gt; for Shared&lt;'_&gt; { fn as_ref(&amp;self) -> &amp;S { ... } }</code>
+  <br><code>impl<'s> Into&lt;&amp's S&gt; for Shared&lt;'s&gt; { fn into(&amp;self) -> &amp;'s S { ... } }</code>
+  <br>✔️ implementable
+  <br>❌ unsound to implement
 <tr><th>Notes<td><dl>
   <dt>transmute<dd>same-ABI copies throughout
   <dt>unique<dd>Unique-pointer aliasing concerns
