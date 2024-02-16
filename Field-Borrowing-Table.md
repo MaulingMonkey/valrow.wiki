@@ -11,9 +11,9 @@
 | `AVec<u32>`    |✔️| `&mut [u32]`| `&[u32]`           | ✔️ | ❌ | layout (missing capacity)
 | `ABox<[u32]>`  |✔️| `&mut [u32]`| `&[u32]`           | ✔️ | ✔️ | transmute
 | **Mutable**    |
-| `Cell<u32>`    |✔️|             | `&Cell<u32>`       | ⚠️ | ❌ | indirect
+| `Cell<u32>`    |✔️|             | `&Cell<u32>`       | ⚠️ | ❌ | indirect `.get().clone()`
 | `Cell<u32>`    |⚠️|      ❌     | `u32`              | ✔️ | ❌ | mutable
-| `RefCell<u32>` |✔️|             | `&RefCell<u32>`    | ❌ | ❌ | indirect
+| `RefCell<u32>` |✔️|             | `&RefCell<u32>`    | ❌ | ❌ | indirect `.borrow().clone()`
 | `RefCell<u32>` |❌|      ❌     | `u32`              | ✔️ | ❌ | mutable
 | `AtomicU32`    |✔️|             | `&AtomicU32`       | ✔️ | ❌ | indirect
 | `AtomicU32`    |✔️|      ❌     | `u32`              | ✔️ | ❌ | mutable
