@@ -1,11 +1,13 @@
 | field          | → | exclusive   | shared             | `S` | `&S` | Notes |
 |:--------------:|:-:|:-----------:|:------------------:|:---:|:--:|:---------------|
-| `u32`          |✔️|             | `Valrow<u32>`      | ✔️ | ✔️ | transmute
+| `*`            |✔️|             | `Opaque`           | ❌ | ❌ | layout (≈ dropped field)
+| `u32`          |✔️|             | `u32`              | ✔️ | ✔️ | transmute
 | `Box<u32>`     |✔️| `&mut u32`  | `&u32`             | ✔️ | ⚠️ | unique
 | `ABox<u32>`    |✔️| `&mut u32`  | `&u32`             | ✔️ | ✔️ | transmute
 | `Arc<u32>`     |✔️|             | `Valrow<Arc<u32>>` | ✔️ | ✔️ | transmute
 | `Rc<u32>`      |✔️|             | `Valrow<Rc<u32>>`  | ✔️ | ✔️ | transmute
-| `Vec<u32>`     |✔️| `&mut [u32]`| `&[u32]`           | ✔️ | ❌ | layout
+| `Vec<u32>`     |✔️| `&mut [u32]`| `&[u32]`           | ✔️ | ❌ | layout (missing capacity)
+| `AVec<u32>`    |✔️| `&mut [u32]`| `&[u32]`           | ✔️ | ❌ | layout (missing capacity)
 | `ABox<[u32]>`  |✔️| `&mut [u32]`| `&[u32]`           | ✔️ | ✔️ | transmute
 | **Mutable**    |
 | `Cell<u32>`    |✔️|             | `&Cell<u32>`       | ⚠️ | ❌ | indirect
